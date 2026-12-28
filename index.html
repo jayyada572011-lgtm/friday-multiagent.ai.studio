@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Friday AI" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Friday — Multi-Agent AI Assistant &amp; Studio</title>
+    <meta
+      name="description"
+      content="Research, write, schedule messages, explore maps, create visuals, and run live apps with Friday — your multi-agent AI assistant."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Friday AI" />
+    <meta property="og:title" content="Friday — Multi-Agent AI Assistant &amp; Studio" />
+    <meta
+      property="og:description"
+      content="Research, write, schedule messages, explore maps, create visuals, and run live apps with Friday — your multi-agent AI assistant."
+    />
+    <meta property="og:image" content="/og-preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Friday — Multi-Agent AI Assistant &amp; Studio" />
+    <meta
+      name="twitter:description"
+      content="Research, write, schedule messages, explore maps, create visuals, and run live apps with Friday — your multi-agent AI assistant."
+    />
+    <meta name="twitter:image" content="/og-preview.jpg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Friday AI",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "All",
+        "description": "Research, write, schedule messages, explore maps, create visuals, and run live apps with Friday — your multi-agent AI assistant.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script>
+      (function () {
+        // Set canonical link dynamically to match the deployed origin without hardcoding preview URLs
+        var canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        canonical.href = window.location.origin + window.location.pathname;
+        document.head.appendChild(canonical);
+
+        // Apply automatic morning light / night dark theme before first paint (supports custom hours)
+        try {
+          var mode = window.localStorage.getItem('friday_ui_theme_mode_v1');
+          var autoMigrated = window.localStorage.getItem('friday_auto_theme_enabled_v1');
+          var effectiveMode = !autoMigrated ? 'auto' : (mode || 'auto');
+          var dayStart = 6;
+          var nightStart = 18;
+          var rawHours = window.localStorage.getItem('friday_auto_theme_hours_v1');
+          if (rawHours) {
+            var parsedHours = JSON.parse(rawHours);
+            if (typeof parsedHours.day === 'number') dayStart = parsedHours.day;
+            if (typeof parsedHours.night === 'number') nightStart = parsedHours.night;
+          }
+          var hour = new Date().getHours();
+          var isDark =
+            effectiveMode === 'dark'
+              ? true
+              : effectiveMode === 'light'
+              ? false
+              : effectiveMode === 'system' && window.matchMedia
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              : hour < dayStart || hour >= nightStart;
+          document.documentElement.classList.toggle('dark', isDark);
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.setAttribute('content', isDark ? '#000000' : '#f8fafc');
+        } catch (e) {}
+
+        // Suppress benign Vite HMR WebSocket noise only when running in local/preview dev mode
+        var isDevHost =
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1' ||
+          window.location.hostname.indexOf('ais-dev-') === 0;
+        if (!isDevHost) return;
+
+        var isViteHmrError = function (msg) {
+          var s = String(msg || '');
+          return (
+            s.indexOf('WebSocket closed without opened') !== -1 ||
+            s.indexOf('failed to connect to websocket') !== -1 ||
+            s.indexOf('@vite/client') !== -1
+          );
+        };
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (isViteHmrError(e && (e.message || (e.error && e.error.message)))) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (e) {
+            var reason = e && e.reason;
+            var msg = reason && (reason.message || reason.stack || String(reason));
+            if (isViteHmrError(msg)) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        var NativeWS = window.WebSocket;
+        if (NativeWS) {
+          var PatchedWS = function (url, protocols) {
+            var isViteHmr =
+              protocols === 'vite-hmr' ||
+              (Array.isArray(protocols) && protocols.indexOf('vite-hmr') !== -1);
+            if (isViteHmr) {
+              return {
+                url: String(url || ''),
+                readyState: 1,
+                protocol: 'vite-hmr',
+                extensions: '',
+                bufferedAmount: 0,
+                binaryType: 'blob',
+                send: function () {},
+                close: function () {},
+                addEventListener: function () {},
+                removeEventListener: function () {},
+                dispatchEvent: function () { return true; },
+                onopen: null,
+                onmessage: null,
+                onerror: null,
+                onclose: null,
+              };
+            }
+            return protocols !== undefined ? new NativeWS(url, protocols) : new NativeWS(url);
+          };
+          PatchedWS.prototype = NativeWS.prototype;
+          PatchedWS.CONNECTING = NativeWS.CONNECTING;
+          PatchedWS.OPEN = NativeWS.OPEN;
+          PatchedWS.CLOSING = NativeWS.CLOSING;
+          PatchedWS.CLOSED = NativeWS.CLOSED;
+          window.WebSocket = PatchedWS;
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#f8fafc] text-slate-900 dark:bg-[#0e0e11] dark:text-[#e3e3e3] antialiased selection:bg-[#4b90ff]/25 overflow-hidden transition-colors duration-150">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

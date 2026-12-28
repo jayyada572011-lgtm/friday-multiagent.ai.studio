@@ -1,0 +1,6 @@
+{
+  "name": "Friday — Multi-Agent AI Assistant",
+  "description": "Multi-agent AI assistant with Friday Fast, Web Search, Full Council, Friday Live voice mode, Schedule, Google Maps, Image Studio, Price Compare, and Connected Apps.",
+  "requestFramePermissions": ["microphone", "camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

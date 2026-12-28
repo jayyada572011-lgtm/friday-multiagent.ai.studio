@@ -1,0 +1,213 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  html, body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dark html, .dark body {
+    background-color: #000000;
+    color: #f1f3f4;
+  }
+
+  button, a, [role="button"], select, summary {
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Mobile-safe scrolling & hidden horizontal scrollbar utility */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pl-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+.pr-safe {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.4);
+}
+
+/* Gemini-style gradient text for "Where should we start?" */
+.friday-gradient-text {
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 48%, #db2777 92%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dark .friday-gradient-text {
+  background: linear-gradient(90deg, #4b90ff 0%, #9b72cb 48%, #d96570 92%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Live full-screen pure black canvas with subtle deep blue bottom wash */
+.friday-live-bg {
+  background:
+    radial-gradient(
+      ellipse 105% 42% at 50% 106%,
+      rgba(56, 189, 248, 0.28) 0%,
+      rgba(37, 99, 235, 0.22) 38%,
+      rgba(15, 23, 64, 0.14) 62%,
+      rgba(0, 0, 0, 0) 82%
+    ),
+    #000000;
+}
+
+.friday-live-capsule-glow {
+  position: relative;
+  background: rgba(20, 24, 34, 0.78);
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  box-shadow:
+    0 14px 44px -6px rgba(56, 189, 248, 0.55),
+    0 0 28px -4px rgba(59, 130, 246, 0.45),
+    inset 0 -10px 22px -10px rgba(125, 211, 252, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.friday-live-capsule-glow-speaking {
+  box-shadow:
+    0 18px 54px -4px rgba(56, 189, 248, 0.72),
+    0 0 36px -2px rgba(96, 165, 250, 0.6),
+    inset 0 -12px 26px -8px rgba(186, 230, 253, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Soft subtle cyan-indigo ambient wash matching the Arc Reactor logo */
+.friday-home-glow {
+  background: radial-gradient(
+    ellipse 88% 48% at 50% 106%,
+    rgba(56, 189, 248, 0.14) 0%,
+    rgba(99, 102, 241, 0.08) 44%,
+    rgba(248, 250, 252, 0) 76%
+  );
+}
+.dark .friday-home-glow {
+  background: radial-gradient(
+    ellipse 98% 46% at 50% 106%,
+    rgba(14, 165, 233, 0.24) 0%,
+    rgba(79, 70, 229, 0.16) 44%,
+    rgba(0, 0, 0, 0) 76%
+  );
+}
+
+@keyframes arcSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-arc-spin {
+  animation: arcSpin 4.2s linear infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+@keyframes assistantMessageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-assistant-enter {
+  animation: assistantMessageEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+@keyframes mobileSheetEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-mobile-sheet {
+  animation: mobileSheetEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-assistant-enter,
+  .animate-mobile-sheet,
+  .animate-arc-spin {
+    animation: none;
+  }
+}

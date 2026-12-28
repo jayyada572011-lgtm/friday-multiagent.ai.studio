@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.friday-data/
+*.secret
+*.key
+*.pem
+*.p12
+*.pfx
+*.local
+*service-account*.json
+*firebase-adminsdk*.json
